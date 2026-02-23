@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B1C2D3E4-F5A6-7B8C-9D0E-1F2A3B4C5D6E}</ProjectGuid>
+    <RootNamespace>EPS360</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\EPS360\$(Configuration)\</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\EPS360\$(Configuration)\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <!-- Debug Compiler/Linker -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <!-- $(IntDir) first so tracewpp-generated .tmh files take priority over src/ stubs -->
+      <AdditionalIncludeDirectories>$(IntDir);$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>advapi32.lib;winhttp.lib;dbghelp.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Release Compiler/Linker -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;UNICODE;_UNICODE;WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <!-- $(IntDir) first so tracewpp-generated .tmh files take priority over src/ stubs -->
+      <AdditionalIncludeDirectories>$(IntDir);$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>advapi32.lib;winhttp.lib;dbghelp.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- Source Files -->
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\Config.cpp" />
+    <ClCompile Include="src\AppLogger.cpp" />
+    <ClCompile Include="src\AVEngine.cpp" />
+    <ClCompile Include="src\DLPEngine.cpp" />
+    <ClCompile Include="src\FirewallEngine.cpp" />
+    <ClCompile Include="src\EDREngine.cpp" />
+    <ClCompile Include="src\HttpClient.cpp" />
+    <ClCompile Include="src\CrashHandler.cpp" />
+    <ClCompile Include="src\TelemetryEngine.cpp" />
+  </ItemGroup>
+  <!-- Header Files -->
+  <ItemGroup>
+    <ClInclude Include="src\Config.h" />
+    <ClInclude Include="src\AppLogger.h" />
+    <ClInclude Include="src\AVEngine.h" />
+    <ClInclude Include="src\DLPEngine.h" />
+    <ClInclude Include="src\FirewallEngine.h" />
+    <ClInclude Include="src\EDREngine.h" />
+    <ClInclude Include="src\EPS360Trace.h" />
+    <ClInclude Include="src\HttpClient.h" />
+    <ClInclude Include="src\CrashHandler.h" />
+    <ClInclude Include="src\TelemetryEngine.h" />
+  </ItemGroup>
+  <!-- WPP stub .tmh files (superseded by tracewpp-generated versions in $(IntDir)) -->
+  <ItemGroup>
+    <None Include="src\main.tmh" />
+    <None Include="src\AVEngine.tmh" />
+    <None Include="src\DLPEngine.tmh" />
+    <None Include="src\FirewallEngine.tmh" />
+    <None Include="src\EDREngine.tmh" />
+  </ItemGroup>
+  <!-- KT-WinDiagTool config file -->
+  <ItemGroup>
+    <None Include="config\eps360_ktdiag.json" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+
+  <!--
+    WPP trace header generation.
+    Runs tracewpp.exe before compilation to produce per-source .tmh files in $(IntDir).
+    IgnoreExitCode="true" means a tracewpp failure is non-fatal: the stub .tmh files
+    in src/ are used instead, and the project builds normally without live WPP events.
+
+    defaultwpp.ini and um-default.tpl (and other WppConfig files) live under the SDK
+    at a path containing "Program Files (x86)" (spaces).  tracewpp's -cfgdir parser
+    mishandles quoted paths with spaces, so we copy the entire WppConfig\Rev1 directory
+    into $(IntDir) (no spaces in this repo's obj path) and point -cfgdir there.
+    $(IntDir). avoids the trailing-backslash quoting issue on -cfgdir and -odir.
+  -->
+  <PropertyGroup>
+    <_TracewppExe>$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\tracewpp.exe</_TracewppExe>
+    <_WppSdkRev1>$(WindowsSdkDir)bin\$(TargetPlatformVersion)\WppConfig\Rev1</_WppSdkRev1>
+    <!-- cfgdir and odir use $(IntDir). - no quotes needed, no spaces in this repo's obj path -->
+    <_TracewppArgs>-cfgdir:$(IntDir). -I:$(ProjectDir)src -odir:$(IntDir).</_TracewppArgs>
+  </PropertyGroup>
+  <Target Name="RunTracewpp" BeforeTargets="ClCompile"
+          Condition="Exists('$(_TracewppExe)')">
+    <MakeDir Directories="$(IntDir)" />
+    <!--
+      robocopy handles quoted source paths with spaces (Program Files) reliably.
+      Exit codes 0-7 are all success/informational for robocopy; IgnoreExitCode covers them.
+      Destination uses $(IntDir). to avoid the trailing-backslash-before-closing-quote issue.
+    -->
+    <Exec Command='robocopy "$(_WppSdkRev1)" "$(IntDir)." /IS /IT /NFL /NDL /NJH /NJS /NC /NS /NP'
+          IgnoreExitCode="true"
+          Condition="Exists('$(_WppSdkRev1)')" />
+    <Message Text="WPP: generating trace headers with tracewpp.exe" Importance="normal" />
+    <Exec Command='"$(_TracewppExe)" $(_TracewppArgs) "$(ProjectDir)src\main.cpp"'        IgnoreExitCode="true" />
+    <Exec Command='"$(_TracewppExe)" $(_TracewppArgs) "$(ProjectDir)src\AVEngine.cpp"'    IgnoreExitCode="true" />
+    <Exec Command='"$(_TracewppExe)" $(_TracewppArgs) "$(ProjectDir)src\DLPEngine.cpp"'   IgnoreExitCode="true" />
+    <Exec Command='"$(_TracewppExe)" $(_TracewppArgs) "$(ProjectDir)src\FirewallEngine.cpp"' IgnoreExitCode="true" />
+    <Exec Command='"$(_TracewppExe)" $(_TracewppArgs) "$(ProjectDir)src\EDREngine.cpp"'   IgnoreExitCode="true" />
+    <!-- Diagnostic: real tracewpp output is >2 KB; stub is <1 KB -->
+    <Warning Text="WPP: EDREngine.tmh missing or tiny - tracewpp likely failed, stub will be used"
+             Condition="!Exists('$(IntDir)EDREngine.tmh') Or
+                        $([System.IO.File]::ReadAllText('$(IntDir)EDREngine.tmh').Length) &lt; 500" />
+    <Message Text="WPP: EDREngine.tmh generated OK ($(IntDir)EDREngine.tmh)"
+             Importance="high"
+             Condition="Exists('$(IntDir)EDREngine.tmh') And
+                        $([System.IO.File]::ReadAllText('$(IntDir)EDREngine.tmh').Length) &gt;= 500" />
+  </Target>
+</Project>

@@ -1,0 +1,12 @@
+// FirewallEngine.tmh - WPP trace stub
+// No-op placeholder; superseded by tracewpp-generated version in $(IntDir).
+#pragma once
+#ifndef TRACE_AV
+#  define TRACE_AV   0x1
+#  define TRACE_DLP  0x2
+#  define TRACE_FW   0x4
+#  define TRACE_EDR  0x8
+#endif
+#ifndef DoTraceMessage
+#  define DoTraceMessage(flags, msg, ...) ((void)0)
+#endif

@@ -1,0 +1,46 @@
+{
+    "product_name": "EPS360",
+
+    "log_paths": [
+        "C:\\ProgramData\\EPS360\\Logs"
+    ],
+
+    "registry_keys": [
+        "HKLM\\SOFTWARE\\EPS360"
+    ],
+
+    "service_names": [
+        "EPS360Service"
+    ],
+
+    "event_log_channels": [
+        "Application",
+        "System"
+    ],
+
+    "etw_providers": [],
+    "wpp_providers": [
+        "{3D5C8A12-F4E7-4B9A-8D01-2E6C4F8A3B5D}"
+    ],
+
+    "perf_counters": [],
+
+    "packet_capture": {
+        "enabled": false,
+        "duration_seconds": 60,
+        "max_size_mb": 100,
+        "filter": ""
+    },
+
+    "crash_dumps": {
+        "enabled": true,
+        "paths": [
+            "C:\\ProgramData\\EPS360\\CrashDumps",
+            "C:\\Windows\\Minidump"
+        ]
+    },
+
+    "install_log_paths": [],
+
+    "wpp_trace_level": 3
+}
